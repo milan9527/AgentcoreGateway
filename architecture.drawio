@@ -1,0 +1,302 @@
+<mxfile host="app.diagrams.net" modified="2026-04-05" agent="draw.io" version="24.0.0" type="device">
+  <diagram id="arch" name="Nexus Gaming - AgentCore MCP Gateway">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- TITLE -->
+        <mxCell id="t1" value="Nexus Gaming Platform — Microservice → AgentCore MCP Gateway + Identity" style="text;html=1;fontSize=18;fontStyle=1;fontColor=#232F3E;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="700" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="t2" value="End-to-end auth: Cognito → AgentCore Identity → MCP Gateway (inbound JWT) → Gaming API (outbound API Key)" style="text;html=1;fontSize=11;fontColor=#666666;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="42" width="700" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ============================================================== -->
+        <!-- GROUP: User                                                     -->
+        <!-- ============================================================== -->
+        <mxCell id="g_user" value="User" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#545B64;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#545B64;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="80" width="140" height="280" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="user" value="Player" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.user;" vertex="1" parent="1">
+          <mxGeometry x="71" y="115" width="48" height="48" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="browser" value="React App&#xa;localhost:3000" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.client;" vertex="1" parent="1">
+          <mxGeometry x="71" y="230" width="48" height="48" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#545B64;strokeWidth=1.5;" edge="1" source="user" target="browser" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ============================================================== -->
+        <!-- GROUP: AWS Cloud                                                -->
+        <!-- ============================================================== -->
+        <mxCell id="g_aws" value="" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;stroke=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="210" y="80" width="1160" height="560" as="geometry"/>
+        </mxCell>
+        <mxCell id="aws_lbl" value="AWS Cloud  (us-east-1)" style="text;html=1;fontSize=12;fontStyle=1;fontColor=#232F3E;align=left;" vertex="1" parent="1">
+          <mxGeometry x="260" y="85" width="200" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ============================================================== -->
+        <!-- GROUP: Authentication & Identity (amber)                        -->
+        <!-- ============================================================== -->
+        <mxCell id="g_auth" value="Authentication &amp; Identity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9E6;strokeColor=#D6B656;strokeWidth=1.5;verticalAlign=top;fontStyle=1;fontSize=10;fontColor=#7D6608;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="230" y="110" width="340" height="210" as="geometry"/>
+        </mxCell>
+
+        <!-- Amazon Cognito -->
+        <mxCell id="cognito" value="Amazon Cognito&#xa;User Pool" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cognito;" vertex="1" parent="1">
+          <mxGeometry x="270" y="155" width="48" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- AgentCore Identity -->
+        <mxCell id="ac_id" value="AgentCore Identity&#xa;Workload Identity + Token Vault" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#BF0816;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" vertex="1" parent="1">
+          <mxGeometry x="470" y="155" width="48" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- Cognito → AgentCore Identity -->
+        <mxCell id="e_cog_ac" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D6B656;strokeWidth=1.5;dashed=1;" edge="1" source="cognito" target="ac_id" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cog_ac_l" value="② GetWorkloadAccessTokenForJWT&#xa;ID Token → Agent Token (user-bound)" style="edgeLabel;html=1;fontSize=8;fontColor=#7D6608;align=center;labelBackgroundColor=#FFF9E6;" vertex="1" connectable="0" parent="e_cog_ac">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Browser → Cognito -->
+        <mxCell id="e_br_cog" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C9510C;strokeWidth=2;" edge="1" source="browser" target="cognito" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_br_cog_l" value="① USER_PASSWORD_AUTH&#xa;→ ID Token + Access Token" style="edgeLabel;html=1;fontSize=8;fontColor=#C9510C;align=center;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_br_cog">
+          <mxGeometry x="-0.1" y="-15" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <!-- ============================================================== -->
+        <!-- GROUP: Agent Backend (green)                                    -->
+        <!-- ============================================================== -->
+        <mxCell id="g_back" value="Agent Backend  (EC2 · 172.31.43.221)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#82B366;strokeWidth=1.5;verticalAlign=top;fontStyle=1;fontSize=10;fontColor=#2E7D32;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="230" y="340" width="340" height="280" as="geometry"/>
+        </mxCell>
+
+        <!-- FastAPI -->
+        <mxCell id="fastapi" value="FastAPI&#xa;localhost:8000&#xa;Auth + Orchestration" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1">
+          <mxGeometry x="270" y="390" width="48" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- Strands Agent -->
+        <mxCell id="strands" value="Strands Agent&#xa;MCP Client" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#01A88D;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sagemaker;" vertex="1" parent="1">
+          <mxGeometry x="470" y="390" width="48" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- Amazon Bedrock -->
+        <mxCell id="bedrock" value="Amazon Bedrock&#xa;Claude Sonnet 4" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#01A88D;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sagemaker;" vertex="1" parent="1">
+          <mxGeometry x="470" y="520" width="48" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- FastAPI → Strands -->
+        <mxCell id="e_fa_st" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E7D32;strokeWidth=1.5;" edge="1" source="fastapi" target="strands" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_fa_st_l" value="prompt" style="edgeLabel;html=1;fontSize=9;fontColor=#2E7D32;labelBackgroundColor=#E8F5E9;" vertex="1" connectable="0" parent="e_fa_st">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Strands → Bedrock -->
+        <mxCell id="e_st_br" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=1.5;" edge="1" source="strands" target="bedrock" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_st_br_l" value="ConverseStream" style="edgeLabel;html=1;fontSize=8;fontColor=#8C4FFF;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_st_br">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Browser → FastAPI -->
+        <mxCell id="e_br_fa" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;entryX=0;entryY=0.5;" edge="1" source="browser" target="fastapi" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="95" y="414"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_br_fa_l" value="POST /api/chat&#xa;+ Bearer ID Token" style="edgeLabel;html=1;fontSize=8;fontColor=#545B64;align=center;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_br_fa">
+          <mxGeometry x="0.2" y="15" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <!-- FastAPI → Cognito (client_credentials) -->
+        <mxCell id="e_fa_cog" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D6B656;strokeWidth=1;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" source="fastapi" target="cognito" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_fa_cog_l" value="client_credentials&#xa;→ gateway JWT" style="edgeLabel;html=1;fontSize=8;fontColor=#7D6608;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_fa_cog">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- FastAPI → AgentCore Identity -->
+        <mxCell id="e_fa_ac" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D6B656;strokeWidth=1;dashed=1;exitX=1;exitY=0;entryX=0.5;entryY=1;" edge="1" source="fastapi" target="ac_id" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="494" y="370"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_fa_ac_l" value="JWT exchange" style="edgeLabel;html=1;fontSize=8;fontColor=#7D6608;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_fa_ac">
+          <mxGeometry x="0.3" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <!-- ============================================================== -->
+        <!-- GROUP: AgentCore MCP Gateway (blue)                             -->
+        <!-- ============================================================== -->
+        <mxCell id="g_gw" value="Amazon Bedrock AgentCore Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F2FF;strokeColor=#147EBA;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#0B5394;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="620" y="110" width="280" height="510" as="geometry"/>
+        </mxCell>
+
+        <!-- Inbound Auth -->
+        <mxCell id="inbound" value="Inbound Auth&#xa;JWT Validation&#xa;OIDC Discovery" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.certificate_manager_3;" vertex="1" parent="1">
+          <mxGeometry x="650" y="155" width="40" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- MCP Server -->
+        <mxCell id="mcp_gw" value="MCP Gateway&#xa;nexusgaminggateway-njrodpvut8&#xa;Protocol: Streamable HTTP&#xa;Semantic Search: ON" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;" vertex="1" parent="1">
+          <mxGeometry x="736" y="280" width="48" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- OpenAPI Target -->
+        <mxCell id="oa_target" value="OpenAPI Target&#xa;NexusGamingAPI&#xa;12 tools from spec" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rule;" vertex="1" parent="1">
+          <mxGeometry x="660" y="420" width="40" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Outbound Auth -->
+        <mxCell id="outbound" value="Outbound Auth&#xa;API Key Provider&#xa;Header: X-API-Key" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.key_management_service;" vertex="1" parent="1">
+          <mxGeometry x="810" y="420" width="40" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Inbound → MCP GW -->
+        <mxCell id="e_in_gw" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B5394;strokeWidth=1.5;" edge="1" source="inbound" target="mcp_gw" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_in_gw_l" value="validate" style="edgeLabel;html=1;fontSize=8;fontColor=#0B5394;labelBackgroundColor=#E6F2FF;" vertex="1" connectable="0" parent="e_in_gw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- MCP GW → OpenAPI Target -->
+        <mxCell id="e_gw_oa" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B5394;strokeWidth=1.5;" edge="1" source="mcp_gw" target="oa_target" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_gw_oa_l" value="MCP → REST&#xa;translation" style="edgeLabel;html=1;fontSize=8;fontColor=#0B5394;labelBackgroundColor=#E6F2FF;" vertex="1" connectable="0" parent="e_gw_oa">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- OpenAPI Target → Outbound -->
+        <mxCell id="e_oa_out" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B5394;strokeWidth=1;dashed=1;" edge="1" source="oa_target" target="outbound" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_oa_out_l" value="inject creds" style="edgeLabel;html=1;fontSize=8;fontColor=#0B5394;labelBackgroundColor=#E6F2FF;" vertex="1" connectable="0" parent="e_oa_out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Strands → MCP Gateway (main MCP connection) -->
+        <mxCell id="e_st_gw" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B5394;strokeWidth=3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="strands" target="mcp_gw" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_st_gw_l" value="③ MCP Protocol&#xa;Bearer JWT (inbound)&#xa;tools/list · tools/call" style="edgeLabel;html=1;fontSize=9;fontStyle=1;fontColor=#0B5394;align=center;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_st_gw">
+          <mxGeometry y="-20" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <!-- ============================================================== -->
+        <!-- GROUP: Gaming Microservice (red/orange)                         -->
+        <!-- ============================================================== -->
+        <mxCell id="g_api" value="Gaming Microservice (VPC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE8E8;strokeColor=#CC0000;strokeWidth=1.5;verticalAlign=top;fontStyle=1;fontSize=10;fontColor=#CC0000;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="950" y="110" width="400" height="510" as="geometry"/>
+        </mxCell>
+
+        <!-- API Gateway -->
+        <mxCell id="apigw" value="API Gateway&#xa;HTTPS Proxy&#xa;ss9yy01oa7" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;" vertex="1" parent="1">
+          <mxGeometry x="990" y="170" width="48" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- VPC Link -->
+        <mxCell id="vpclink" value="VPC Link&#xa;Private" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.vpc_privatelink;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="175" width="38" height="38" as="geometry"/>
+        </mxCell>
+
+        <!-- NLB -->
+        <mxCell id="nlb" value="Network Load Balancer&#xa;nexus-gaming-nlb&#xa;TCP :8080" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.network_load_balancer;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="170" width="48" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- Gaming API -->
+        <mxCell id="gaming" value="Nexus Gaming REST API&#xa;FastAPI · EC2&#xa;172.31.43.221:8080&#xa;12 REST endpoints&#xa;OpenAPI 3.0 spec" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="350" width="48" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- API Endpoints list -->
+        <mxCell id="endpoints" value="/api/v1/players/{id}          GET&#xa;/api/v1/players                    GET&#xa;/api/v1/players/{id}/inventory  GET&#xa;/api/v1/players/{id}/equip       POST&#xa;/api/v1/players/{id}/craft        POST&#xa;/api/v1/matchmaking/find         POST&#xa;/api/v1/matchmaking/modes       GET&#xa;/api/v1/leaderboard                 GET&#xa;/api/v1/guilds/{id}                   GET&#xa;/api/v1/guilds/{id}/members       GET" style="text;html=0;fontSize=8;fontFamily=Courier New;fontColor=#666666;align=left;verticalAlign=top;fillColor=#FFF5F5;rounded=1;strokeColor=#CC0000;strokeWidth=0.5;spacingLeft=6;spacingTop=4;spacingBottom=4;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="970" y="460" width="260" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- APIGW → VPC Link -->
+        <mxCell id="e_ag_vl" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=1.5;" edge="1" source="apigw" target="vpclink" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- VPC Link → NLB -->
+        <mxCell id="e_vl_nlb" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=1.5;" edge="1" source="vpclink" target="nlb" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- NLB → Gaming API -->
+        <mxCell id="e_nlb_g" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#CC0000;strokeWidth=1.5;" edge="1" source="nlb" target="gaming" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Outbound → APIGW -->
+        <mxCell id="e_out_ag" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#CC0000;strokeWidth=2.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="outbound" target="apigw" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="920" y="440"/><mxPoint x="920" y="194"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_out_ag_l" value="④ HTTPS + X-API-Key&#xa;REST calls (outbound)" style="edgeLabel;html=1;fontSize=9;fontStyle=1;fontColor=#CC0000;align=center;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e_out_ag">
+          <mxGeometry x="-0.4" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <!-- ============================================================== -->
+        <!-- LEGEND (bottom)                                                 -->
+        <!-- ============================================================== -->
+        <mxCell id="legend" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=1;arcSize=6;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="660" width="700" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_title" value="End-to-End Authentication Flow" style="text;html=1;fontSize=11;fontStyle=1;fontColor=#232F3E;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="665" width="250" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg1" value="① User → Cognito USER_PASSWORD_AUTH → ID Token + Access Token" style="text;html=1;fontSize=9;fontColor=#C9510C;align=left;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="685" width="420" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg2" value="② ID Token → AgentCore Identity GetWorkloadAccessTokenForJWT → Agent Token (user-bound)" style="text;html=1;fontSize=9;fontColor=#7D6608;align=left;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="700" width="550" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg3" value="③ Strands Agent → MCP Gateway via Bearer JWT (inbound auth) → tools/list, tools/call" style="text;html=1;fontSize=9;fontColor=#0B5394;align=left;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="715" width="550" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg4" value="④ MCP Gateway → API Gateway → NLB → Gaming API via HTTPS + X-API-Key (outbound auth)" style="text;html=1;fontSize=9;fontColor=#CC0000;align=left;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="730" width="600" height="14" as="geometry"/>
+        </mxCell>
+
+        <!-- MCP Tools box -->
+        <mxCell id="tools_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;strokeWidth=1;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="760" y="660" width="600" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="tools_title" value="MCP Tools (auto-generated from OpenAPI 3.0 spec)" style="text;html=1;fontSize=11;fontStyle=1;fontColor=#232F3E;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="775" y="665" width="350" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="tools_col1" value="● getPlayerProfile&#xa;● searchPlayers&#xa;● getPlayerInventory&#xa;● equipItem" style="text;html=0;fontSize=9;fontFamily=Courier New;fontColor=#2E7D32;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="775" y="688" width="160" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="tools_col2" value="● craftItem&#xa;● findMatch&#xa;● getMatchStatus&#xa;● listGameModes" style="text;html=0;fontSize=9;fontFamily=Courier New;fontColor=#2E7D32;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="945" y="688" width="160" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="tools_col3" value="● getLeaderboard&#xa;● getPlayerRanking&#xa;● getGuildInfo&#xa;● getGuildMembers" style="text;html=0;fontSize=9;fontFamily=Courier New;fontColor=#2E7D32;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1115" y="688" width="170" height="55" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

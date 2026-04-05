@@ -1,0 +1,344 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Nexus Gaming Platform API",
+    "description": "Backend API for the Nexus Gaming Platform. Provides player profiles, inventory management, matchmaking, leaderboards, and guild operations.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Local development server"
+    }
+  ],
+  "paths": {
+    "/api/v1/players/{player_id}": {
+      "get": {
+        "operationId": "getPlayerProfile",
+        "summary": "Get player profile with stats, rank, achievements, and playtime",
+        "tags": ["Players"],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "The unique player ID (e.g. player-001)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Player profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "player_id": { "type": "string" },
+                    "username": { "type": "string" },
+                    "level": { "type": "integer" },
+                    "xp": { "type": "integer" },
+                    "class": { "type": "string" },
+                    "rank": { "type": "string" },
+                    "wins": { "type": "integer" },
+                    "losses": { "type": "integer" },
+                    "win_rate": { "type": "number" },
+                    "achievements": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players": {
+      "get": {
+        "operationId": "searchPlayers",
+        "summary": "Search for players by username",
+        "tags": ["Players"],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "Username to search for"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": { "type": "array", "items": { "type": "object" } },
+                    "count": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{player_id}/inventory": {
+      "get": {
+        "operationId": "getPlayerInventory",
+        "summary": "List all items in a player's inventory with equipped status and stats",
+        "tags": ["Inventory"],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "The unique player ID"
+          },
+          {
+            "name": "rarity",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["Common", "Rare", "Epic", "Legendary"] },
+            "description": "Filter by item rarity"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Player inventory",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "player_id": { "type": "string" },
+                    "items": { "type": "array", "items": { "type": "object" } },
+                    "total_items": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{player_id}/inventory/equip": {
+      "post": {
+        "operationId": "equipItem",
+        "summary": "Equip an item from the player's inventory",
+        "tags": ["Inventory"],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["item_id"],
+                "properties": {
+                  "item_id": { "type": "string", "description": "ID of the item to equip" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Item equipped successfully" }
+        }
+      }
+    },
+    "/api/v1/players/{player_id}/inventory/craft": {
+      "post": {
+        "operationId": "craftItem",
+        "summary": "Craft a new item using a recipe name",
+        "tags": ["Inventory"],
+        "parameters": [
+          {
+            "name": "player_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["recipe_name"],
+                "properties": {
+                  "recipe_name": { "type": "string", "description": "Name of the recipe to craft" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Item crafted successfully" }
+        }
+      }
+    },
+    "/api/v1/matchmaking/find": {
+      "post": {
+        "operationId": "findMatch",
+        "summary": "Queue a player for matchmaking in a specific game mode",
+        "tags": ["Matchmaking"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["player_id", "game_mode"],
+                "properties": {
+                  "player_id": { "type": "string", "description": "Player ID to queue" },
+                  "game_mode": { "type": "string", "description": "Game mode: Battle Royale, Team Deathmatch, Capture the Flag, Ranked Arena, Dungeon Raid" },
+                  "rank_range": { "type": "string", "description": "Optional rank range filter" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Matchmaking started" }
+        }
+      }
+    },
+    "/api/v1/matchmaking/status/{match_id}": {
+      "get": {
+        "operationId": "getMatchStatus",
+        "summary": "Check the current status of a matchmaking request",
+        "tags": ["Matchmaking"],
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "The match ID to check"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Match status" }
+        }
+      }
+    },
+    "/api/v1/matchmaking/modes": {
+      "get": {
+        "operationId": "listGameModes",
+        "summary": "Get all available game modes for matchmaking",
+        "tags": ["Matchmaking"],
+        "responses": {
+          "200": { "description": "List of game modes" }
+        }
+      }
+    },
+    "/api/v1/leaderboard": {
+      "get": {
+        "operationId": "getLeaderboard",
+        "summary": "Get the global leaderboard, optionally filtered by class",
+        "tags": ["Leaderboard"],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 10 },
+            "description": "Number of entries to return (1-100)"
+          },
+          {
+            "name": "player_class",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["Warrior", "Mage", "Assassin", "Tank", "Ranger"] },
+            "description": "Filter by player class"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Leaderboard entries" }
+        }
+      }
+    },
+    "/api/v1/leaderboard/player/{username}": {
+      "get": {
+        "operationId": "getPlayerRanking",
+        "summary": "Get a specific player's position on the leaderboard",
+        "tags": ["Leaderboard"],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "Player username"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Player ranking" }
+        }
+      }
+    },
+    "/api/v1/guilds/{guild_id}": {
+      "get": {
+        "operationId": "getGuildInfo",
+        "summary": "Get guild details including members, level, and description",
+        "tags": ["Guilds"],
+        "parameters": [
+          {
+            "name": "guild_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "The guild ID (e.g. guild-001)"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Guild info" }
+        }
+      }
+    },
+    "/api/v1/guilds/{guild_id}/members": {
+      "get": {
+        "operationId": "getGuildMembers",
+        "summary": "List all members of a guild with their roles and levels",
+        "tags": ["Guilds"],
+        "parameters": [
+          {
+            "name": "guild_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "The guild ID"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Guild members list" }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  }
+}

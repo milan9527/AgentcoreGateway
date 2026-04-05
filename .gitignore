@@ -1,0 +1,25 @@
+# IDE
+.vscode/
+
+# Caches
+__pycache__/
+*.pyc
+.cache/
+node_modules/
+frontend/dist/
+
+# Environment
+.env
+*.env.local
+.venv/
+
+# AWS deploy outputs (contain secrets)
+infra/gateway_config.json
+infra/frontend_deploy.json
+infra/frontend_ecs_deploy.json
+infra/backend_ecs_deploy.json
+infra/backend_apigw.json
+
+# OS
+.DS_Store
+Thumbs.db

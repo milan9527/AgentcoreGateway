@@ -1,0 +1,26 @@
+# Local development: run the gaming API and agent backend together
+# Frontend runs separately via `npm run dev` for hot reload
+version: "3.8"
+
+services:
+  gaming-api:
+    build: ./gaming-api
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  agent-backend:
+    build: ./agent-backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      gaming-api:
+        condition: service_healthy
+    environment:
+      - GATEWAY_REGION=us-east-1
+    env_file:
+      - agent-backend/.env
